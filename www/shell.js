@@ -7,7 +7,9 @@
       { t: "চার্ট", items: [
         { i: "◈", n: "Gold · XAU/USD", h: "/#market" },
         { i: "₿", n: "BTC চার্ট", h: "/btc" },
-        { i: "⏱", n: "Binary চার্ট", h: "/binary" }] }
+        { i: "⏱", n: "Binary চার্ট", h: "/binary" }] },
+      { t: "অ্যাডমিন", items: [
+        { i: "⚙", n: "অ্যাডমিন প্যানেল", h: "/admin" }] }
     ];
     var SUB = { home: "MARKET INTELLIGENCE", gold: "GOLD · XAU/USD", btc: "BITCOIN · BTC/USD", bin: "BINARY · CALL/PUT" };
 
