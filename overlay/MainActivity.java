@@ -9,6 +9,7 @@ import android.webkit.WebView;
 import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
 
+import androidx.activity.OnBackPressedCallback;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 
@@ -25,6 +26,7 @@ public class MainActivity extends BridgeActivity {
         super.onCreate(savedInstanceState);
         loadShell();
         installShell();
+        installBackHandler();
         SignalMessagingService.ensureChannel(this);
         askNotificationPermission();
         subscribeToSignals();
@@ -72,6 +74,27 @@ public class MainActivity extends BridgeActivity {
                 if (url != null && url.contains("goldailab.up.railway.app")) {
                     view.evaluateJavascript(shellJs, null);
                 }
+            }
+        });
+    }
+
+    /** Back button: close menu / go to the app home page; on home it minimises the app. */
+    private void installBackHandler() {
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                if (getBridge() == null) {
+                    moveTaskToBack(true);
+                    return;
+                }
+                getBridge().getWebView().evaluateJavascript(
+                        "(function(){try{return window.__giBack?window.__giBack():'0'}catch(e){return '0'}})()",
+                        value -> {
+                            if (value != null && value.contains("1")) {
+                                return;
+                            }
+                            moveTaskToBack(true);
+                        });
             }
         });
     }

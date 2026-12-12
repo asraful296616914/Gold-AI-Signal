@@ -125,6 +125,7 @@
         if (el) { el.style.cursor = "pointer"; el.addEventListener("click", goHome); }
       });
 
+      window.__giGoHome = goHome; window.__giClose = close;
       window.__giMark = function () {
         var p = pathOf(), hs = location.hash || "";
         [].forEach.call(dr.querySelectorAll("a.gi-it"), function (a) {
@@ -229,6 +230,14 @@
       if (window.__giMark) window.__giMark();
       kick();
     }
+
+    /* Android back button: close menu -> else go home -> else (already home) let the app minimise */
+    window.__giBack = function () {
+      if (document.body.classList.contains("gi-open")) { if (window.__giClose) window.__giClose(); return "1"; }
+      if (mode() === "home") return "0";
+      if (window.__giGoHome) window.__giGoHome();
+      return "1";
+    };
 
     function init() { build(); apply(); window.addEventListener("hashchange", apply); }
     if (document.body) init(); else document.addEventListener("DOMContentLoaded", init);
