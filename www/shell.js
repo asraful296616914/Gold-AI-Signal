@@ -63,6 +63,18 @@
     + '#gi-drawer a.gi-it span{width:24px;text-align:center;color:#e6b95f;font-size:18px}'
     + '#gi-drawer a.gi-it.on{background:rgba(230,185,95,.14);color:#e6b95f;font-weight:700}'
     + '#gi-drawer a.gi-it:active{background:#111b2b}'
+    + '#dashboard .stats-grid{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important;margin-bottom:14px!important}'
+    + '#dashboard .stat-card{padding:9px 11px!important;border-radius:12px!important;min-height:0!important}'
+    + '#dashboard .stat-card .stat-top{font-size:9px!important;letter-spacing:.1em!important;margin:0 0 2px!important}'
+    + '#dashboard .stat-card .stat-icon{display:none!important}'
+    + '#dashboard .stat-card h2{font-size:15px!important;line-height:1.2!important;margin:2px 0 0!important}'
+    + '#dashboard .stat-card p{display:none!important}'
+    + '#gi-quick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 12px}'
+    + '#gi-quick a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:10px 4px;border-radius:12px;'
+    +   'border:1px solid #e6b95f;background:rgba(230,185,95,.10);color:#e6b95f;text-decoration:none;font-size:13px;font-weight:700;'
+    +   'font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;text-align:center}'
+    + '#gi-quick a span{font-size:18px;line-height:1}'
+    + '#gi-quick a:active{background:rgba(230,185,95,.25)}'
     + '}';
     var st = document.createElement("style"); st.id="gi-shell-css"; st.textContent = css; head.appendChild(st);
 
@@ -98,6 +110,18 @@
           a.classList.toggle("on", on);
         });
       }
+
+      function quick(){
+        var p = (location.pathname.replace(/\/+$/,"") || "/");
+        var host = document.getElementById("dashboard");
+        if (p !== "/" || !host || document.getElementById("gi-quick")) return;
+        var q = document.createElement("div"); q.id = "gi-quick";
+        q.innerHTML = '<a href="/#market"><span>◈</span>Gold চার্ট</a>'
+                    + '<a href="/btc"><span>₿</span>BTC চার্ট</a>'
+                    + '<a href="/binary"><span>⏱</span>Binary চার্ট</a>';
+        host.insertBefore(q, host.firstChild);
+      }
+      quick();
       mark(); window.addEventListener("hashchange", mark);
     }
     if (document.body) build(); else document.addEventListener("DOMContentLoaded", build);
