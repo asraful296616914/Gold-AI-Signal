@@ -7,20 +7,7 @@
       { t: "চার্ট", items: [
         { i: "◈", n: "Gold · XAU/USD", h: "/#market" },
         { i: "₿", n: "BTC চার্ট", h: "/btc" },
-        { i: "⏱", n: "Binary চার্ট", h: "/binary" }] },
-      { t: "সিগন্যাল ও AI", items: [
-        { i: "◉", n: "AI Signals", h: "/signals" },
-        { i: "⚗", n: "Strategy Lab", h: "/lab" },
-        { i: "⚡", n: "News Signal", h: "/prenews" },
-        { i: "⌘", n: "AI Research", h: "/#research" },
-        { i: "⚙", n: "Signal Engine", h: "/engine" }] },
-      { t: "মার্কেট", items: [
-        { i: "▤", n: "News Center", h: "/#news" },
-        { i: "◷", n: "Economic Events", h: "/#events" }] },
-      { t: "সিস্টেম", items: [
-        { i: "▦", n: "Home", h: "/" },
-        { i: "▣", n: "Database Monitor", h: "/#database" },
-        { i: "⌁", n: "System Activity", h: "/#activity" }] }
+        { i: "⏱", n: "Binary চার্ট", h: "/binary" }] }
     ];
     var SUB = { home: "MARKET INTELLIGENCE", gold: "GOLD · XAU/USD", btc: "BITCOIN · BTC/USD", bin: "BINARY · CALL/PUT" };
 
@@ -129,6 +116,15 @@
       document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
       dr.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("a.gi-it")) setTimeout(close, 60); });
 
+      function goHome() {
+        close();
+        if (pathOf() === "/") { if (location.hash) history.pushState(null, "", "/"); apply(); }
+        else location.href = "/";
+      }
+      [bar.querySelector("img"), $("gi-title"), dr.querySelector("#gi-head img"), dr.querySelector("#gi-head > div")].forEach(function (el) {
+        if (el) { el.style.cursor = "pointer"; el.addEventListener("click", goHome); }
+      });
+
       window.__giMark = function () {
         var p = pathOf(), hs = location.hash || "";
         [].forEach.call(dr.querySelectorAll("a.gi-it"), function (a) {
@@ -145,7 +141,7 @@
       d.innerHTML = '<a class="t" href="/#market"><span>◈</span><div><b>Gold চার্ট</b><small>XAU/USD · লাইভ সিগন্যাল</small></div></a>'
         + '<a class="t" href="/btc"><span>₿</span><div><b>BTC চার্ট</b><small>BTC/USD · লাইভ সিগন্যাল</small></div></a>'
         + '<a class="t" href="/binary"><span>⏱</span><div><b>Binary চার্ট</b><small>CALL / PUT সিগন্যাল</small></div></a>'
-        + '<div class="s"><a href="/signals">◉ AI Signals</a><a href="/lab">⚗ Lab</a><a href="/prenews">⚡ News</a></div>';
+       ;
       main.insertBefore(d, main.firstChild);
     }
 
