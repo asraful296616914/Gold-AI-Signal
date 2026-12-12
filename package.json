@@ -1,0 +1,11 @@
+{
+  "name": "gold-ai-signal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Gold AI Signal - Android app for GOLD AI LAB",
+  "dependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/cli": "^6.1.2",
+    "@capacitor/core": "^6.1.2"
+  }
+}
