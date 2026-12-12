@@ -8,23 +8,52 @@ from PIL import Image, ImageDraw, ImageFont
 APP = "android/app"
 PKG_DIR = f"{APP}/src/main/java/com/goldai/signal"
 RES = f"{APP}/src/main/res"
-GOLD = (232, 199, 102, 255)
-DARK = (11, 15, 23, 255)
+GOLD = (230, 185, 95, 255)
+DARK = (17, 24, 32, 255)
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 
 
-def font(size):
-    try:
-        return ImageFont.truetype(FONT, size)
-    except Exception:
-        return ImageFont.load_default()
+# Logo = the 3 candles from the website logo.svg (viewBox 380 437 440 440)
+LOGO_RECTS = [  # x, y, w, h, radius
+    (436, 463, 37, 283, 18),   # left wick
+    (398, 509, 112, 184, 14),  # left body
+    (581, 513, 38, 73, 18),    # middle upper wick
+    (581, 756, 38, 99, 18),    # middle lower wick
+    (728, 460, 37, 296, 18),   # right wick
+    (690, 509, 112, 184, 14),  # right body
+]
+HOLLOW_OUTER = (544, 566, 112, 210, 14)  # middle candle (hollow)
+HOLLOW_INNER = (577, 599, 46, 144, 14)
 
 
-def letter(draw, size, fill, scale=0.5):
-    f = font(int(size * scale))
-    box = draw.textbbox((0, 0), "G", font=f)
-    w, h = box[2] - box[0], box[3] - box[1]
-    draw.text(((size - w) / 2 - box[0], (size - h) / 2 - box[1]), "G", font=f, fill=fill)
+def logo_mask(size, frac):
+    """L-mode mask of the 3-candle logo filling `frac` of the canvas."""
+    ss = 4
+    S = size * ss
+    m = Image.new("L", (S, S), 0)
+    d = ImageDraw.Draw(m)
+    sc = S * frac / 404.0
+
+    def tx(x):
+        return (x - 600) * sc + S / 2
+
+    def ty(y):
+        return (y - 657.5) * sc + S / 2
+
+    def rr(x, y, w, h, r, fill):
+        d.rounded_rectangle((tx(x), ty(y), tx(x + w), ty(y + h)), radius=r * sc, fill=fill)
+
+    for x, y, w, h, r in LOGO_RECTS:
+        rr(x, y, w, h, r, 255)
+    rr(*HOLLOW_OUTER, 255)
+    rr(*HOLLOW_INNER, 0)
+    return m.resize((size, size), Image.LANCZOS)
+
+
+def candles(size, frac, color):
+    layer = Image.new("RGBA", (size, size), color)
+    layer.putalpha(logo_mask(size, frac))
+    return layer
 
 
 def legacy_icon(size, round_shape):
@@ -34,28 +63,19 @@ def legacy_icon(size, round_shape):
         d.ellipse((0, 0, size - 1, size - 1), fill=DARK)
     else:
         d.rounded_rectangle((0, 0, size - 1, size - 1), radius=int(size * 0.22), fill=DARK)
-    m = int(size * 0.16)
-    d.ellipse((m, m, size - m, size - m), fill=GOLD)
-    letter(d, size, DARK, 0.5)
+    img.alpha_composite(candles(size, 0.64, GOLD))
     return img
 
 
 def foreground_icon(size):
     img = Image.new("RGBA", (size, size), (0, 0, 0, 0))
-    d = ImageDraw.Draw(img)
-    m = int(size * 0.27)
-    d.ellipse((m, m, size - m, size - m), fill=GOLD)
-    letter(d, size, DARK, 0.3)
+    img.alpha_composite(candles(size, 0.52, GOLD))
     return img
 
 
 def stat_icon(size):
-    mask = Image.new("L", (size, size), 0)
-    d = ImageDraw.Draw(mask)
-    d.ellipse((2, 2, size - 3, size - 3), fill=255)
-    letter(d, size, 0, 0.6)
-    img = Image.new("RGBA", (size, size), (255, 255, 255, 255))
-    img.putalpha(mask)
+    img = Image.new("RGBA", (size, size), (255, 255, 255, 0))
+    img.alpha_composite(candles(size, 0.86, (255, 255, 255, 255)))
     return img
 
 
@@ -105,6 +125,6 @@ os.makedirs(f"{RES}/drawable", exist_ok=True)
 stat_icon(96).save(f"{RES}/drawable/ic_stat_signal.png")
 os.makedirs(f"{RES}/values", exist_ok=True)
 open(f"{RES}/values/ic_launcher_background.xml", "w").write(
-    '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="ic_launcher_background">#0B0F17</color>\n</resources>\n'
+    '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="ic_launcher_background">#111820</color>\n</resources>\n'
 )
 print("android project patched")

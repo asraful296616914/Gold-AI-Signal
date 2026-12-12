@@ -24,3 +24,10 @@ Latest APK: https://github.com/asraful296616914/Gold-AI-Signal/releases/latest/d
 3. Firebase Console -> Project settings -> Service accounts -> Generate new private key, and put the
    whole JSON in the Railway variable `FIREBASE_SERVICE_ACCOUNT_JSON` (GOLD_AI_LAB service).
 4. Run the Build APK workflow again, install the new APK. The app subscribes to the topic `signals`.
+
+## App look (mobile UI)
+
+The website itself is not changed. Inside the app, `www/shell.js` is injected into the live pages
+(see `overlay/MainActivity.java`): a top bar with the 3-candle logo, a hamburger menu and a side drawer
+with all charts (Gold, BTC, Binary) and pages. The launcher icon is the same 3-candle logo
+(drawn in `scripts/patch_android.py`).
