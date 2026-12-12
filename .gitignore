@@ -1,0 +1,6 @@
+node_modules/
+android/
+ios/
+*.jks
+*.p12
+google-services.json
