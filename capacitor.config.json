@@ -1,0 +1,16 @@
+{
+  "appId": "com.goldai.signal",
+  "appName": "Gold AI Signal",
+  "webDir": "www",
+  "server": {
+    "url": "https://goldailab.up.railway.app",
+    "cleartext": false,
+    "androidScheme": "https",
+    "allowNavigation": [
+      "goldailab.up.railway.app"
+    ]
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}
